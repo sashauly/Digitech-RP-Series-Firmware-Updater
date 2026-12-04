@@ -28,6 +28,19 @@ Based on the original `UpdateTargets.xml`, this updater supports:
 ## Building from Source
 Open the solution in Visual Studio 2026 or later. The project targets modern .NET 10 and uses standard Windows Forms. No third-party dependencies are required for the core update engine.
 
+## Offline Regression Checks
+
+With the .NET 10 SDK installed, run:
+
+```sh
+dotnet run --project Tests/VersionTests/VersionTests.csproj
+```
+
+These dependency-free checks run on Windows, macOS, and Linux without opening
+MIDI ports. They replay a stock RP255 configuration reply and check firmware
+version formatting and the newer-version filter. RP255 firmware bytes `01 10`
+must display as `1.1`; the former `2.0` display was a decoding error.
+
 ## Disclaimer
 This project is not affiliated with, endorsed by, or sponsored by Harman International, DigiTech, or Lexicon. Use this software at your own risk. While extensive care has been taken to ensure the flashing process is safe and matches the original OEM behavior, the authors are not responsible for bricked or damaged hardware.
 
